@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PACIFIC FLY | Aviación más allá de las fronteras</title>
+  <meta name="description" content="Pacific Fly: aviación médica, vuelos ejecutivos, logística aérea, aeronaves de ala fija y helicópteros desde Colombia.">
+  <meta name="theme-color" content="#0A2445">
+  <link rel="icon" href="assets/brand/PF_isotipo_azul.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#0A2445;--navy2:#102f53;--turq:#00B4BA;--darkturq:#007D82;--line:#dce5eb;--white:#fff;--ink:#18283a;--muted:#677a8e;--pale:#f3f7fa}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+    h1,h2,h3,h4,nav,.btn,.eyebrow{font-family:Montserrat,Arial,sans-serif}
+    h1{font-size:clamp(37px,5.3vw,74px);line-height:1.09;letter-spacing:-2px;margin:16px 0 22px}
+    h2{font-size:clamp(29px,3.4vw,46px);letter-spacing:-1.3px;line-height:1.16;margin:12px 0 17px}
+    h3{font-size:19px;line-height:1.4;margin:0 0 8px}
+    p{line-height:1.68}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+    .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:100}
+    .skip:focus{left:10px;top:10px}
+    .wrap{max-width:1232px;padding:0 28px;margin:auto}
+    .eyebrow{color:var(--darkturq);text-transform:uppercase;letter-spacing:.21em;font-size:11px;font-weight:700;display:block}
+    .eyebrow.light{color:var(--turq)}
+    .btn{border:1px solid transparent;padding:14px 22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;transition:.2s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:var(--turq);color:var(--navy)}
+    .btn.outline{border-color:#ffffff85;color:#fff;background:#ffffff0b}
+    .btn.navy{background:var(--navy);color:white}
+    .btn.deep{background:var(--darkturq);color:white}
+    .btn.minor{border-color:var(--line);color:var(--navy);background:white}
+    .topline{background:#071a32;color:#d8e7f0;font-size:11px;letter-spacing:.02em}
+    .topline .wrap{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:9px;padding-bottom:9px}
+    .topline strong{color:#fff}
+    .topline a{text-decoration:underline;text-decoration-color:var(--turq);text-underline-offset:3px}
+    header{position:sticky;top:0;background:#fff;z-index:30;box-shadow:0 1px 0 #dfe6e9}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px}
+    .brand{display:flex;align-items:center;min-width:170px}
+    .brand img{display:block;width:190px;height:auto}
+    .brand .brandwhite{display:none}
+    nav{display:flex;align-items:center;gap:23px;font-size:12px;font-weight:600}
+    nav a:hover{color:var(--darkturq)}
+    .navright{display:flex;align-items:center;gap:9px}
+    .lang,.menu{background:white;border:1px solid #dce6eb;border-radius:5px;padding:11px;color:var(--navy);font-size:12px}
+    .menu{display:none}
+    .hero{min-height:640px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(6,25,48,.97) 0%,rgba(7,37,68,.92) 45%,rgba(7,35,59,.42) 100%),url('assets/pdf_0_5.jpeg') center center/cover;color:#fff;position:relative}
+    .hero:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;background:linear-gradient(90deg,var(--turq) 0%,var(--turq) 40%,transparent 75%)}
+    .hero .wrap{width:100%;padding-top:82px;padding-bottom:90px}
+    .hero .intro{max-width:760px}
+    .hero p{font-size:17px;color:#d4e2eb;max-width:650px}
+    .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 38px}
+    .hero-facts{display:flex;flex-wrap:wrap;gap:35px;color:#d2e0ea;font-size:12px}
+    .hero-facts span{border-left:2px solid var(--turq);padding-left:12px}
+    .strip{background:var(--navy);color:white;padding:24px 0}
+    .strip .wrap{display:flex;gap:26px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .strip .descriptor{font-size:11px;letter-spacing:.14em;font-weight:700}
+    .strip .descriptor b{color:var(--turq)}
+    section.content{padding:94px 0}
+    .sectiontop{max-width:710px;margin-bottom:32px}
+    .sectiontop p{color:#63788b}
+    .grid{display:grid;gap:16px}
+    .services{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .service{border:1px solid var(--line);padding:30px;border-radius:9px;background:#fff;min-height:252px;display:flex;flex-direction:column;align-items:flex-start}
+    .service .glyph{width:47px;height:47px;border:1px solid #b7e5e6;border-radius:9px;display:grid;place-items:center;color:var(--darkturq);font-size:23px;margin-bottom:24px}
+    .service p{font-size:13px;color:var(--muted);margin:0 0 20px}
+    .service a{margin-top:auto;color:var(--darkturq);font-weight:700;font-size:12px}
+    .lightbg{background:var(--pale)}
+    .two{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+    .highlight{background:var(--navy);color:white;padding:40px;border-radius:9px;position:relative}
+    .highlight:before{content:"";height:4px;background:var(--turq);position:absolute;top:0;left:0;right:0}
+    .highlight p{color:#cedde8}
+    .featurelist{list-style:none;padding:0;margin:25px 0}
+    .featurelist li{border-bottom:1px solid #ffffff2b;padding:12px 0;font-size:13px}
+    .featurelist li:before{content:"✓";color:var(--turq);margin-right:12px}
+    .catalogControls{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 12px}
+    .catalogControls select,.catalogControls input{border:1px solid #cbdbe3;border-radius:5px;padding:13px 14px;background:white;color:var(--navy);min-width:165px}
+    .catalogControls input{flex:1;min-width:220px}
+    .aircards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .aircard{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+    .airvisual{height:114px;background:linear-gradient(135deg,#0e3456,#0a2445);display:flex;align-items:center;justify-content:center;position:relative}
+    .airvisual .craft{font-size:56px;color:#fff;opacity:.9}
+    .airvisual small{position:absolute;bottom:12px;left:15px;color:#8ae2e1;font-size:9px;letter-spacing:.11em;text-transform:uppercase}
+    .airinfo{padding:18px;display:flex;flex-direction:column;flex:1}
+    .airinfo h3{font-size:14px;line-height:1.35;min-height:40px}
+    .airinfo p{font-size:12px;color:var(--muted);margin:3px 0 15px}
+    .airmeta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+    .airmeta span{padding:5px 7px;background:#f0f5f8;border-radius:3px;color:#496275;font-size:10px}
+    .airtag{font-size:10px;font-weight:700;color:var(--darkturq);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+    .airtag.owned{color:#145b83}
+    .airinfo .link{margin-top:11px;color:var(--navy);text-decoration:underline;text-decoration-color:var(--turq);font-size:12px;font-weight:700}
+    .notice{border-left:3px solid var(--turq);background:#ecf8f8;padding:15px 20px;font-size:12px;color:#2d5363;line-height:1.7;margin:22px 0}
+    .missionband{background:linear-gradient(120deg,#08203d,#0d3c5b);color:white;padding:80px 0}
+    .missionband p{color:#bcd3e1}
+    .missionsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:25px}
+    .step{padding:21px;background:#ffffff0c;border:1px solid #ffffff20;border-radius:7px}
+    .step strong{color:var(--turq);font-size:25px}
+    .step h3{font-size:15px;margin-top:12px}
+    .step p{font-size:12px}
+    .digital{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .digital a,.digital .pending{border:1px solid var(--line);padding:23px;border-radius:7px;background:#fff;display:flex;flex-direction:column;gap:7px}
+    .digital a:hover{border-color:var(--darkturq)}
+    .digital strong{font-size:15px}
+    .digital small{color:#697d8a;line-height:1.5}
+    .digital b{font-size:11px;color:var(--darkturq)}
+    .contactband{background:#eaf3f6;padding:78px 0}
+    .contactcards{grid-template-columns:repeat(2,1fr)}
+    .contactcard{border-radius:8px;padding:34px;background:white}
+    .contactcard h3{font-size:23px}
+    .contactcard p{font-size:13px;color:var(--muted)}
+    .contactcard .number{font-size:24px;color:var(--navy);font-weight:800}
+    .quoteGrid{display:grid;grid-template-columns:.82fr 1.18fr;gap:44px}
+    .formbox{padding:32px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px #0a244512;border-radius:9px}
+    .formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+    .field{display:flex;flex-direction:column;gap:6px}
+    .field.wide{grid-column:1/-1}
+    .field label{font-size:11px;font-weight:700;color:var(--navy)}
+    .field input,.field select,.field textarea{width:100%;border:1px solid #cad6df;padding:12px;border-radius:5px;min-height:43px;background:#fff}
+    .field textarea{min-height:95px;resize:vertical}
+    .privacy{font-size:11px;line-height:1.6;color:#526b7b;margin:15px 0}
+    .check{display:flex;gap:10px;align-items:flex-start}
+    .check input{margin-top:3px}
+    .foot{background:#081e37;color:white;padding:65px 0 26px}
+    .footgrid{display:grid;grid-template-columns:2fr 1fr 1.1fr 1.2fr;gap:35px}
+    .foot p,.foot a{font-size:12px;color:#b4cbd8;line-height:1.8}
+    .foot h4{margin-top:0}
+    .footlinks a{display:block;margin:8px 0}
+    .foot .brand img{width:230px}
+    .foot .brand .brandblue{display:none}
+    .foot .brand .brandwhite{display:block}
+    .footbottom{border-top:1px solid #ffffff29;margin-top:45px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#9eb8c8;font-size:11px}
+    .tabbar{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0}
+    .tabbar button{border:1px solid #cddde4;border-radius:5px;background:white;padding:11px 15px;color:var(--navy);font-size:12px}
+    .tabbar button.active{background:var(--navy);color:white}
+    .hide{display:none!important}
+    .future{background:linear-gradient(135deg,#0a2445,#17445c);border-radius:9px;padding:42px;color:#fff}
+    .future p{color:#d2e2ed}
+    .future small{color:var(--turq);letter-spacing:.15em}
+    .tilephoto{width:100%;height:390px;object-fit:cover;border-radius:9px}
+    .toast{font-size:12px;color:var(--darkturq);min-height:20px}
+    @media(max-width:1050px){nav{gap:10px}.aircards{grid-template-columns:repeat(3,1fr)}.footgrid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:800px){.menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:76px;background:white;box-shadow:0 10px 16px #0a244522;padding:20px 28px;flex-direction:column;align-items:flex-start}nav.open{display:flex}.navright>.btn{display:none}.hero{min-height:600px;background-position:65% center}.services,.digital{grid-template-columns:repeat(2,1fr)}.two,.quoteGrid{grid-template-columns:1fr;gap:32px}.missionsteps{grid-template-columns:repeat(2,1fr)}.aircards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:540px){.wrap{padding:0 18px}header .wrap{min-height:68px}nav{top:68px}.topline .wrap{font-size:9px}.brand img{width:150px}.hero{min-height:630px;background-position:68% center}.hero .wrap{padding-top:65px;padding-bottom:72px}h1{letter-spacing:-1px}.hero p{font-size:15px}.services,.digital,.contactcards,.aircards,.missionsteps,.formgrid,.footgrid{grid-template-columns:1fr}.field.wide{grid-column:auto}section.content{padding:65px 0}.airvisual{height:145px}.footbottom{flex-direction:column}.hero-facts{gap:16px}.catalogControls select{flex:1;min-width:130px}.lang{padding:9px}.hero .actions .btn{width:100%}.contactcard .number{font-size:20px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+<div class="topline">
+  <div class="wrap">
+    <span><span data-i18n="topCenter">Central aeromédica</span> <strong>+57 312 584 1420</strong> · <span data-i18n="topAvailability">Coordinación según disponibilidad</span></span>
+    <a href="tel:+573125841420" data-i18n="topCall">Llamar a la central</a>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Pacific Fly · Inicio">
+      <img class="brandblue" src="assets/brand/PF_firma-institucional_horizontal_azul.svg" alt="Pacific Fly">
+      <img class="brandwhite" src="assets/brand/PF_firma-institucional_horizontal_blanco.svg" alt="Pacific Fly">
+    </a>
+    <nav id="nav" aria-label="Navegación principal">
+      <a href="#servicios" data-i18n="navServices">Servicios</a>
+      <a href="#aeronaves" data-i18n="navAircraft">Aeronaves</a>
+      <a href="#nosotros" data-i18n="navAbout">Nosotros</a>
+      <a href="#ecosistema" data-i18n="navEcosystem">Ecosistema</a>
+      <a href="#contacto" data-i18n="navContact">Contacto</a>
+      <a href="#pqrs">PQRS</a>
+    </nav>
+    <div class="navright">
+      <button class="lang" id="lang" aria-label="Cambiar idioma / Change language">ES / EN</button>
+      <a href="#cotizar" class="btn deep" data-i18n="navQuote">Cotizar vuelo ↗</a>
+      <button class="menu" id="menu" aria-label="Abrir menú / Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="intro">
+        <span class="eyebrow light" data-i18n="heroEyebrow">PACIFIC FLY · COLOMBIA</span>
+        <h1 data-i18n="heroTitle">Aviación que conecta vidas, negocios y territorios.</h1>
+        <p data-i18n="heroText">Una solución aérea para cada misión. Integramos aviación médica, ejecutiva, logística y especializada, desde nuestra base en Cali / Palmira y mediante operadores aliados según cada necesidad.</p>
+        <div class="actions">
+          <a class="btn primary" href="#cotizar" data-i18n="heroQuote">Solicitar cotización ↗</a>
+          <a class="btn outline" href="https://wa.me/573125841420?text=Hola%20Pacific%20Fly%2C%20necesito%20orientaci%C3%B3n%20para%20un%20traslado%20aerom%C3%A9dico" target="_blank" rel="noopener" data-i18n="heroMedical">Ambulancia aérea · WhatsApp</a>
+        </div>
+        <div class="hero-facts">
+          <span data-i18n="factBase">Hangar 39 · Cali / Palmira</span>
+          <span data-i18n="factWings">Ala fija y ala rotatoria</span>
+          <span data-i18n="factCare">Atención médica, ejecutiva y logística</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div class="descriptor" data-i18n="strip">AIR MEDICAL • EXECUTIVE AVIATION • AIR LOGISTICS</div>
+      <span style="font-size:11px;color:#bbd9e3">AVIATION BEYOND BOUNDARIES</span>
+    </div>
+  </div>
+
+  <section class="content" id="servicios" aria-labelledby="servicios-t">
+    <div class="wrap">
+      <div class="sectiontop">
+        <span class="eyebrow" data-i18n="servicesEyebrow">SOLUCIONES INTEGRALES</span>
+        <h2 id="servicios-t" data-i18n="servicesTitle">Una solución aérea para cada misión.</h2>
+        <p data-i18n="servicesText">Desde el traslado de un paciente hasta un vuelo corporativo, una misión industrial o una carga crítica. La solución se define por el objetivo y la viabilidad operacional.</p>
+      </div>
+      <div class="grid services" id="serviceCards"></div>
+      <div class="notice" data-i18n="servicesNotice">Los servicios están sujetos a evaluación de ruta, permisos, aeronave y operador habilitado. Transporte de valores, mercancías peligrosas y otras modalidades reguladas solo se ofrecen tras verificar sus autorizaciones específicas.</div>
+    </div>
+  </section>
+
+  <section class="content lightbg" id="nosotros" aria-labelledby="nosotros-t">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow" data-i18n="aboutEyebrow">QUIÉNES SOMOS</span>
+        <h2 id="nosotros-t" data-i18n="aboutTitle">Precisión en el aire. Cercanía en cada misión.</h2>
+        <p data-i18n="aboutText1">PACIFIC FLY es una compañía colombiana de soluciones aeronáuticas integrales con base en el Hangar 39 del Aeropuerto Internacional Alfonso Bonilla Aragón, Palmira, Valle del Cauca.</p>
+        <p data-i18n="aboutText2">Articulamos aeronaves propias y soluciones a través de operadores aliados, con una propuesta enfocada en seguridad, atención humana, discreción y eficiencia operacional.</p>
+        <a class="btn navy" href="#contacto" data-i18n="aboutCta">Conoce Pacific Fly ↗</a>
+      </div>
+      <div class="highlight">
+        <span class="eyebrow light" data-i18n="workEyebrow">NUESTRA FORMA DE TRABAJAR</span>
+        <h3 style="font-size:27px;margin-top:20px" data-i18n="workTitle">El vuelo se adapta a tu misión. No al contrario.</h3>
+        <ul class="featurelist">
+          <li data-i18n="work1">Entendemos la necesidad y la ruta</li>
+          <li data-i18n="work2">Evaluamos la aeronave y la tripulación</li>
+          <li data-i18n="work3">Coordinamos el operador y los requisitos</li>
+          <li data-i18n="work4">Acompañamos cada etapa del servicio</li>
+        </ul>
+        <small style="color:#b9cfda" data-i18n="workNote">Operación directa o mediante aliados según la capacidad verificada.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="aeronaves" aria-labelledby="aeronaves-t">
+    <div class="wrap">
+      <div class="sectiontop">
+        <span class="eyebrow" data-i18n="fleetEyebrow">CAPACIDAD AERONÁUTICA</span>
+        <h2 id="aeronaves-t" data-i18n="fleetTitle">De aeronaves ligeras a soluciones de gran capacidad.</h2>
+        <p data-i18n="fleetText">Explora categorías de ala fija y ala rotatoria por tamaño y tipo de misión. El catálogo reúne la flota base informada y referencias técnicas para estructurar propuestas con terceros.</p>
+      </div>
+      <div class="tabbar" id="fleetTabs" role="group" aria-label="Filtros de flota / Fleet filters">
+        <button data-status="all" class="active" data-i18n="tabAll">Todas las categorías</button>
+        <button data-status="Base propia" data-i18n="tabOwned">Flota base</button>
+        <button data-status="Referencia de red" data-i18n="tabNetwork">Red ampliada</button>
+        <button data-status="En evaluación / referencia" data-i18n="tabEval">En evaluación</button>
+      </div>
+      <div class="catalogControls">
+        <input id="fleetSearch" type="search" data-i18n-ph="searchPh" placeholder="Buscar modelo, misión o familia…" aria-label="Buscar aeronave / Search aircraft">
+        <select id="wing" aria-label="Tipo de ala / Wing type">
+          <option value="all" data-i18n="wingAll">Ala fija y rotatoria</option>
+          <option value="Fija" data-i18n="wingFixed">Ala fija</option>
+          <option value="Rotatoria" data-i18n="wingRotary">Ala rotatoria</option>
+        </select>
+        <select id="size" aria-label="Tamaño / Size">
+          <option value="all" data-i18n="sizeAll">Todos los tamaños</option>
+          <option value="Ligero" data-i18n="sizeLight">Ligeros</option>
+          <option value="Mediano" data-i18n="sizeMedium">Medianos</option>
+          <option value="Grande" data-i18n="sizeLarge">Grandes</option>
+        </select>
+        <select id="family" aria-label="Familia / Family">
+          <option value="all" data-i18n="familyAll">Todas las familias</option>
+          <option value="Pistón" data-i18n="familyPiston">Bimotores pistón</option>
+          <option value="Turbohélice" data-i18n="familyTurboprop">Turbohélices</option>
+          <option value="Jet" data-i18n="familyJet">Jets</option>
+          <option value="Helicóptero" data-i18n="familyHeli">Helicópteros</option>
+          <option value="Aeronave" data-i18n="familyGroup">Aeronaves de grupos</option>
+        </select>
+      </div>
+      <p class="eyebrow" id="fleetCount" aria-live="polite"></p>
+      <div class="aircards" id="fleetGrid"></div>
+      <div class="notice"><strong data-i18n="noticeImportant">Importante:</strong> <span data-i18n="fleetNotice">“Referencia de red” significa categoría o modelo que puede estudiarse comercialmente con un operador externo, NO aeronave contratada, accesible en tiempo real ni disponible garantizada. Solo los modelos de la flota base informada se identifican como propios, sujetos a conciliación documental. Los jets evaluados no se presentan como adquiridos. Toda cotización depende de confirmar operador, matrícula, habilitación y disponibilidad.</span></div>
+    </div>
+  </section>
+
+  <section class="missionband" aria-labelledby="proceso-t">
+    <div class="wrap">
+      <span class="eyebrow light" data-i18n="processEyebrow">PROCESO COMERCIAL</span>
+      <h2 id="proceso-t" data-i18n="processTitle">Un proceso simple para una misión compleja.</h2>
+      <div class="missionsteps">
+        <div class="step"><strong>01</strong><h3 data-i18n="step1t">Cuéntanos la misión</h3><p data-i18n="step1p">Origen, destino, fecha, pasajeros o requerimientos generales de carga.</p></div>
+        <div class="step"><strong>02</strong><h3 data-i18n="step2t">Evaluación aeronáutica</h3><p data-i18n="step2p">Analizamos alcance, tamaño, pistas, configuración y permisos.</p></div>
+        <div class="step"><strong>03</strong><h3 data-i18n="step3t">Propuesta a medida</h3><p data-i18n="step3p">Validamos aeronave, modalidad operativa y condiciones comerciales.</p></div>
+        <div class="step"><strong>04</strong><h3 data-i18n="step4t">Coordinación del vuelo</h3><p data-i18n="step4p">Una vez aprobado, se coordinan los actores y etapas de la operación.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="base" aria-labelledby="base-t">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow" data-i18n="baseEyebrow">NUESTRA BASE</span>
+        <h2 id="base-t" data-i18n="baseTitle">Hangar 39. Un punto de partida para conectar territorios.</h2>
+        <p data-i18n="baseText1">Nuestra base operativa se encuentra en el Aeropuerto Internacional Alfonso Bonilla Aragón, municipio de Palmira, que sirve a Cali, Colombia.</p>
+        <p data-i18n="baseText2">La estrategia 2027–2040 contempla el desarrollo de capacidades aeroportuarias adicionales, como FBO premium y mantenimiento, sujetos a inversiones, acuerdos y autorizaciones.</p>
+        <a class="btn navy" href="#contacto" data-i18n="baseCta">Hablar con operaciones ↗</a>
+      </div>
+      <div class="future">
+        <small data-i18n="futureSmall">VISIÓN 2027–2040 · PROYECTO FUTURO</small>
+        <h2 style="color:white" data-i18n="futureTitle">Un ecosistema aeronáutico en evolución.</h2>
+        <p data-i18n="futureText">Servicios FBO, infraestructura aeroportuaria y mantenimiento aeronáutico son líneas de desarrollo futuro; no se presentan como instalaciones u organizaciones ya certificadas.</p>
+        <div style="border-top:1px solid #ffffff35;padding-top:25px;margin-top:40px;color:#a7e7e5">AVIATION BEYOND BOUNDARIES</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content lightbg" id="ecosistema" aria-labelledby="eco-t">
+    <div class="wrap">
+      <div class="sectiontop">
+        <span class="eyebrow" data-i18n="ecoEyebrow">ECOSISTEMA DIGITAL</span>
+        <h2 id="eco-t" data-i18n="ecoTitle">Una marca. Un ecosistema conectado.</h2>
+        <p data-i18n="ecoText">La web es el centro de las solicitudes comerciales, con rutas hacia WhatsApp, redes profesionales y canales de atención. Los identificadores proyectados se activarán una vez confirmada su titularidad.</p>
+      </div>
+      <div class="grid digital">
+        <a href="https://www.instagram.com/pacificflycol/" target="_blank" rel="noopener"><strong>Instagram</strong><small data-i18n="igText">Imagen corporativa, aeronaves, tripulaciones y aviación ejecutiva.</small><b data-i18n="igTag">@pacificflycol · cuenta histórica</b></a>
+        <a href="https://www.linkedin.com/company/pacific-fly-sas/" target="_blank" rel="noopener"><strong>LinkedIn</strong><small data-i18n="liText">Empresas, EPS, aseguradoras, industria, gobiernos y aliados.</small><b data-i18n="liTag">Pacific Fly · página existente</b></a>
+        <a href="https://wa.me/573125841420" target="_blank" rel="noopener"><strong data-i18n="waMedical">WhatsApp Medical</strong><small data-i18n="waMedicalText">Orientación y coordinación de solicitudes aeromédicas.</small><b>+57 312 584 1420</b></a>
+        <a href="https://wa.me/573114099465" target="_blank" rel="noopener"><strong data-i18n="waCommercial">WhatsApp Commercial</strong><small data-i18n="waCommercialText">Chárter, empresas, helicópteros, logística y alianzas.</small><b>+57 311 409 9465</b></a>
+        <div class="pending"><strong>Facebook · YouTube · TikTok · X</strong><small data-i18n="pendingText">Canales previstos en el plan de relanzamiento. Enlaces públicos pendientes de verificación.</small><b data-i18n="pendingTag">Identidad objetivo @pacificfly</b></div>
+        <div class="pending"><strong>Google Business · SEO · CRM</strong><small data-i18n="crmText">Ficha del Hangar 39, analítica, campañas y trazabilidad de leads mediante integración técnica.</small><b data-i18n="crmTag">Implementación pendiente</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contactband" id="contacto" aria-labelledby="contacto-t">
+    <div class="wrap">
+      <div class="sectiontop">
+        <span class="eyebrow" data-i18n="contactEyebrow">ATENCIÓN DIRECTA</span>
+        <h2 id="contacto-t" data-i18n="contactTitle">El canal adecuado para cada necesidad.</h2>
+      </div>
+      <div class="grid contactcards">
+        <div class="contactcard">
+          <span class="eyebrow" data-i18n="medicalCenter">CENTRAL AEROMÉDICA</span>
+          <h3 data-i18n="medicalTitle">Una misión donde la vida importa.</h3>
+          <p data-i18n="medicalText">Solicitudes médicas, hospitales, EPS y familias. En una urgencia vital, llama al 123 o acude al servicio de urgencias más cercano.</p>
+          <div class="number">+57 312 584 1420</div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:23px">
+            <a href="tel:+573125841420" class="btn navy" data-i18n="call">Llamar</a>
+            <a class="btn deep" href="https://wa.me/573125841420" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="contactcard">
+          <span class="eyebrow" data-i18n="commercialCenter">CENTRAL COMERCIAL</span>
+          <h3 data-i18n="commercialTitle">Una solución que sigue tu agenda.</h3>
+          <p data-i18n="commercialText">Vuelos privados, vuelos corporativos, logística, helicópteros, alianzas y misiones especiales.</p>
+          <div class="number">+57 311 409 9465</div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:23px">
+            <a href="tel:+573114099465" class="btn navy" data-i18n="call">Llamar</a>
+            <a class="btn deep" href="https://wa.me/573114099465" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="cotizar" aria-labelledby="cotizar-t">
+    <div class="wrap quoteGrid">
+      <div>
+        <span class="eyebrow" data-i18n="quoteEyebrow">SOLICITUD COMERCIAL</span>
+        <h2 id="cotizar-t" data-i18n="quoteTitle">Cuéntanos qué necesitas volar.</h2>
+        <p data-i18n="quoteText">Este formulario prepara un mensaje para el equipo comercial mediante WhatsApp. No confirma reservas, precios ni disponibilidad.</p>
+        <ul style="padding-left:21px;color:#526b7b;line-height:2;font-size:13px">
+          <li data-i18n="quoteList1">Vuelos privados y de empresa</li>
+          <li data-i18n="quoteList2">Aeronaves pequeñas, medianas y grandes</li>
+          <li data-i18n="quoteList3">Helicópteros y destinos especiales</li>
+          <li data-i18n="quoteList4">Logística y transporte de grupos</li>
+          <li data-i18n="quoteList5">Colombia y coordinación internacional</li>
+        </ul>
+        <div class="notice" data-i18n="quoteNotice">Para pacientes y emergencias médicas, no utilices el formulario: comunícate con la central aeromédica.</div>
+      </div>
+      <form class="formbox" id="quote">
+        <h3 data-i18n="formTitle">Solicitar una propuesta</h3>
+        <p style="color:#728597;font-size:12px;margin:0 0 20px" data-i18n="formSubtitle">Te conectamos con el equipo adecuado.</p>
+        <div class="formgrid">
+          <div class="field"><label for="qname" data-i18n="fName">Nombre</label><input id="qname" required data-i18n-ph="phName" placeholder="Nombre y apellido" autocomplete="name"></div>
+          <div class="field"><label for="qphone" data-i18n="fPhone">Teléfono</label><input id="qphone" required placeholder="+57 …" autocomplete="tel"></div>
+          <div class="field wide"><label for="qservice" data-i18n="fService">Servicio solicitado</label><select id="qservice">
+            <option data-i18n="svcPrivate">Vuelo privado / ejecutivo</option>
+            <option data-i18n="svcMedical">Ambulancia aérea (derivación a central)</option>
+            <option data-i18n="svcCargo">Logística o carga</option>
+            <option data-i18n="svcHeli">Helicóptero / misión especial</option>
+            <option data-i18n="svcGroup">Vuelo de grupo / aeronave grande</option>
+            <option data-i18n="svcAlliance">Alianza / Aviation Services</option>
+          </select></div>
+          <div class="field"><label for="qfrom" data-i18n="fFrom">Origen</label><input id="qfrom" data-i18n-ph="phFrom" placeholder="Ciudad / aeropuerto"></div>
+          <div class="field"><label for="qto" data-i18n="fTo">Destino</label><input id="qto" data-i18n-ph="phTo" placeholder="Ciudad / aeropuerto"></div>
+          <div class="field"><label for="qdate" data-i18n="fDate">Fecha estimada</label><input id="qdate" type="date"></div>
+          <div class="field"><label for="qpax" data-i18n="fPax">Pasajeros / carga</label><input id="qpax" data-i18n-ph="phPax" placeholder="Ej. 6 pasajeros"></div>
+          <div class="field wide"><label for="qnotes" data-i18n="fNotes">Detalles adicionales (sin datos clínicos)</label><textarea id="qnotes" data-i18n-ph="phNotes" placeholder="Preferencias de aeronave, equipaje, condiciones de la misión…"></textarea></div>
+        </div>
+        <label class="privacy check"><input type="checkbox" id="qconsent" required><span data-i18n="consent">Autorizo el tratamiento de los datos de contacto para gestionar esta solicitud conforme a la política de datos de Pacific Fly, que deberá publicarse antes de operar el formulario.</span></label>
+        <button class="btn deep" type="submit" data-i18n="formSubmit">Preparar mensaje a Comercial ↗</button>
+        <div class="toast" id="quoteStatus" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="content lightbg" id="pqrs" aria-labelledby="pqrs-t">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow" data-i18n="pqrsEyebrow">ATENCIÓN AL CLIENTE</span>
+        <h2 id="pqrs-t" data-i18n="pqrsTitle">Peticiones, quejas, reclamos y solicitudes.</h2>
+        <p data-i18n="pqrsText1">El canal de PQRS contará con formulario seguro, consentimiento para tratamiento de datos, radicado, seguimiento y respuesta conforme a la normativa vigente.</p>
+        <p data-i18n="pqrsText2">Mientras se habilita el sistema de radicación, puedes comunicarte al correo de atención general de la compañía. Este prototipo no recibe ni almacena solicitudes.</p>
+        <a href="mailto:info@pacificflycol.com?subject=PQRS%20Pacific%20Fly" class="btn navy" data-i18n="pqrsCta">Escribir PQRS ↗</a>
+      </div>
+      <div class="highlight">
+        <span class="eyebrow light" data-i18n="dataEyebrow">PROTECCIÓN DE DATOS</span>
+        <h3 style="font-size:26px;margin-top:15px" data-i18n="dataTitle">Confianza también en tierra.</h3>
+        <p data-i18n="dataText1">La nueva plataforma no debe solicitar historias clínicas en formularios comerciales abiertos. Los datos asistenciales se gestionan por los canales autorizados de la operación médica.</p>
+        <p data-i18n="dataText2">Política de privacidad, términos y canal PQRS con radicado se integrarán antes del lanzamiento público.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <div class="brand" style="margin-bottom:20px">
+          <img class="brandblue" src="assets/brand/PF_firma-institucional_horizontal_azul.svg" alt="Pacific Fly">
+          <img class="brandwhite" src="assets/brand/PF_firma-institucional_horizontal_blanco.svg" alt="Pacific Fly">
+        </div>
+        <p data-i18n="footAbout">Soluciones aeronáuticas integrales desde Colombia. Una solución aérea para cada misión.</p>
+        <p data-i18n="footAddress">Hangar 39 · Aeropuerto Internacional Alfonso Bonilla Aragón · Palmira, Colombia.</p>
+      </div>
+      <div class="footlinks">
+        <h4 data-i18n="footExplore">Explorar</h4>
+        <a href="#servicios" data-i18n="navServices">Servicios</a>
+        <a href="#aeronaves" data-i18n="navAircraft">Aeronaves</a>
+        <a href="#nosotros" data-i18n="navAbout">Nosotros</a>
+        <a href="#base" data-i18n="footHangar">Hangar 39</a>
+      </div>
+      <div class="footlinks">
+        <h4 data-i18n="footAttention">Atención</h4>
+        <a href="tel:+573125841420">Medical · +57 312 584 1420</a>
+        <a href="tel:+573114099465">Commercial · +57 311 409 9465</a>
+        <a href="mailto:info@pacificflycol.com">info@pacificflycol.com</a>
+        <a href="#pqrs">PQRS</a>
+      </div>
+      <div class="footlinks">
+        <h4 data-i18n="footEcosystem">Ecosistema</h4>
+        <a href="https://www.instagram.com/pacificflycol/" data-i18n="footIg">Instagram actual</a>
+        <a href="https://www.linkedin.com/company/pacific-fly-sas/" data-i18n="footLi">LinkedIn actual</a>
+        <a href="#ecosistema" data-i18n="footChannels">Canales digitales</a>
+        <a href="#cotizar" data-i18n="footQuote">Solicitar cotización</a>
+      </div>
+    </div>
+    <div class="footbottom">
+      <span data-i18n="footLegal">© 2026 PACIFIC FLY. Prototipo de revisión interna · Identidad basada en Manual Maestro v1.1.</span>
+      <span data-i18n="footDomain">Dominio objetivo: pacificfly.one · Pendiente de verificación y registro.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const I18N = {
+    es: {
+      pageTitle: 'PACIFIC FLY | Aviación más allá de las fronteras',
+      skip: 'Saltar al contenido', topCenter: 'Central aeromédica', topAvailability: 'Coordinación según disponibilidad', topCall: 'Llamar a la central',
+      navServices: 'Servicios', navAircraft: 'Aeronaves', navAbout: 'Nosotros', navEcosystem: 'Ecosistema', navContact: 'Contacto', navQuote: 'Cotizar vuelo ↗',
+      heroEyebrow: 'PACIFIC FLY · COLOMBIA', heroTitle: 'Aviación que conecta vidas, negocios y territorios.',
+      heroText: 'Una solución aérea para cada misión. Integramos aviación médica, ejecutiva, logística y especializada, desde nuestra base en Cali / Palmira y mediante operadores aliados según cada necesidad.',
+      heroQuote: 'Solicitar cotización ↗', heroMedical: 'Ambulancia aérea · WhatsApp',
+      factBase: 'Hangar 39 · Cali / Palmira', factWings: 'Ala fija y ala rotatoria', factCare: 'Atención médica, ejecutiva y logística',
+      strip: 'AIR MEDICAL • EXECUTIVE AVIATION • AIR LOGISTICS',
+      servicesEyebrow: 'SOLUCIONES INTEGRALES', servicesTitle: 'Una solución aérea para cada misión.',
+      servicesText: 'Desde el traslado de un paciente hasta un vuelo corporativo, una misión industrial o una carga crítica. La solución se define por el objetivo y la viabilidad operacional.',
+      servicesNotice: 'Los servicios están sujetos a evaluación de ruta, permisos, aeronave y operador habilitado. Transporte de valores, mercancías peligrosas y otras modalidades reguladas solo se ofrecen tras verificar sus autorizaciones específicas.',
+      aboutEyebrow: 'QUIÉNES SOMOS', aboutTitle: 'Precisión en el aire. Cercanía en cada misión.',
+      aboutText1: 'PACIFIC FLY es una compañía colombiana de soluciones aeronáuticas integrales con base en el Hangar 39 del Aeropuerto Internacional Alfonso Bonilla Aragón, Palmira, Valle del Cauca.',
+      aboutText2: 'Articulamos aeronaves propias y soluciones a través de operadores aliados, con una propuesta enfocada en seguridad, atención humana, discreción y eficiencia operacional.',
+      aboutCta: 'Conoce Pacific Fly ↗', workEyebrow: 'NUESTRA FORMA DE TRABAJAR', workTitle: 'El vuelo se adapta a tu misión. No al contrario.',
+      work1: 'Entendemos la necesidad y la ruta', work2: 'Evaluamos la aeronave y la tripulación', work3: 'Coordinamos el operador y los requisitos', work4: 'Acompañamos cada etapa del servicio',
+      workNote: 'Operación directa o mediante aliados según la capacidad verificada.',
+      fleetEyebrow: 'CAPACIDAD AERONÁUTICA', fleetTitle: 'De aeronaves ligeras a soluciones de gran capacidad.',
+      fleetText: 'Explora categorías de ala fija y ala rotatoria por tamaño y tipo de misión. El catálogo reúne la flota base informada y referencias técnicas para estructurar propuestas con terceros.',
+      tabAll: 'Todas las categorías', tabOwned: 'Flota base', tabNetwork: 'Red ampliada', tabEval: 'En evaluación',
+      searchPh: 'Buscar modelo, misión o familia…', wingAll: 'Ala fija y rotatoria', wingFixed: 'Ala fija', wingRotary: 'Ala rotatoria',
+      sizeAll: 'Todos los tamaños', sizeLight: 'Ligeros', sizeMedium: 'Medianos', sizeLarge: 'Grandes',
+      familyAll: 'Todas las familias', familyPiston: 'Bimotores pistón', familyTurboprop: 'Turbohélices', familyJet: 'Jets', familyHeli: 'Helicópteros', familyGroup: 'Aeronaves de grupos',
+      visible: 'referencias visibles · disponibilidad sujeto a verificación', noMatches: 'No hay coincidencias para estos filtros.',
+      fixed: 'Ala fija', rotary: 'Ala rotatoria', ownedTag: '● Flota base informada · por conciliar',
+      consult: 'Consultar solución ↗', noticeImportant: 'Importante:',
+      fleetNotice: '“Referencia de red” significa categoría o modelo que puede estudiarse comercialmente con un operador externo, NO aeronave contratada, accesible en tiempo real ni disponible garantizada. Solo los modelos de la flota base informada se identifican como propios, sujetos a conciliación documental. Los jets evaluados no se presentan como adquiridos. Toda cotización depende de confirmar operador, matrícula, habilitación y disponibilidad.',
+      processEyebrow: 'PROCESO COMERCIAL', processTitle: 'Un proceso simple para una misión compleja.',
+      step1t: 'Cuéntanos la misión', step1p: 'Origen, destino, fecha, pasajeros o requerimientos generales de carga.',
+      step2t: 'Evaluación aeronáutica', step2p: 'Analizamos alcance, tamaño, pistas, configuración y permisos.',
+      step3t: 'Propuesta a medida', step3p: 'Validamos aeronave, modalidad operativa y condiciones comerciales.',
+      step4t: 'Coordinación del vuelo', step4p: 'Una vez aprobado, se coordinan los actores y etapas de la operación.',
+      baseEyebrow: 'NUESTRA BASE', baseTitle: 'Hangar 39. Un punto de partida para conectar territorios.',
+      baseText1: 'Nuestra base operativa se encuentra en el Aeropuerto Internacional Alfonso Bonilla Aragón, municipio de Palmira, que sirve a Cali, Colombia.',
+      baseText2: 'La estrategia 2027–2040 contempla el desarrollo de capacidades aeroportuarias adicionales, como FBO premium y mantenimiento, sujetos a inversiones, acuerdos y autorizaciones.',
+      baseCta: 'Hablar con operaciones ↗', futureSmall: 'VISIÓN 2027–2040 · PROYECTO FUTURO', futureTitle: 'Un ecosistema aeronáutico en evolución.',
+      futureText: 'Servicios FBO, infraestructura aeroportuaria y mantenimiento aeronáutico son líneas de desarrollo futuro; no se presentan como instalaciones u organizaciones ya certificadas.',
+      ecoEyebrow: 'ECOSISTEMA DIGITAL', ecoTitle: 'Una marca. Un ecosistema conectado.',
+      ecoText: 'La web es el centro de las solicitudes comerciales, con rutas hacia WhatsApp, redes profesionales y canales de atención. Los identificadores proyectados se activarán una vez confirmada su titularidad.',
+      igText: 'Imagen corporativa, aeronaves, tripulaciones y aviación ejecutiva.', igTag: '@pacificflycol · cuenta histórica',
+      liText: 'Empresas, EPS, aseguradoras, industria, gobiernos y aliados.', liTag: 'Pacific Fly · página existente',
+      waMedical: 'WhatsApp Medical', waMedicalText: 'Orientación y coordinación de solicitudes aeromédicas.',
+      waCommercial: 'WhatsApp Commercial', waCommercialText: 'Chárter, empresas, helicópteros, logística y alianzas.',
+      pendingText: 'Canales previstos en el plan de relanzamiento. Enlaces públicos pendientes de verificación.', pendingTag: 'Identidad objetivo @pacificfly',
+      crmText: 'Ficha del Hangar 39, analítica, campañas y trazabilidad de leads mediante integración técnica.', crmTag: 'Implementación pendiente',
+      contactEyebrow: 'ATENCIÓN DIRECTA', contactTitle: 'El canal adecuado para cada necesidad.',
+      medicalCenter: 'CENTRAL AEROMÉDICA', medicalTitle: 'Una misión donde la vida importa.',
+      medicalText: 'Solicitudes médicas, hospitales, EPS y familias. En una urgencia vital, llama al 123 o acude al servicio de urgencias más cercano.',
+      commercialCenter: 'CENTRAL COMERCIAL', commercialTitle: 'Una solución que sigue tu agenda.',
+      commercialText: 'Vuelos privados, vuelos corporativos, logística, helicópteros, alianzas y misiones especiales.', call: 'Llamar',
+      quoteEyebrow: 'SOLICITUD COMERCIAL', quoteTitle: 'Cuéntanos qué necesitas volar.',
+      quoteText: 'Este formulario prepara un mensaje para el equipo comercial mediante WhatsApp. No confirma reservas, precios ni disponibilidad.',
+      quoteList1: 'Vuelos privados y de empresa', quoteList2: 'Aeronaves pequeñas, medianas y grandes', quoteList3: 'Helicópteros y destinos especiales',
+      quoteList4: 'Logística y transporte de grupos', quoteList5: 'Colombia y coordinación internacional',
+      quoteNotice: 'Para pacientes y emergencias médicas, no utilices el formulario: comunícate con la central aeromédica.',
+      formTitle: 'Solicitar una propuesta', formSubtitle: 'Te conectamos con el equipo adecuado.',
+      fName: 'Nombre', fPhone: 'Teléfono', fService: 'Servicio solicitado', fFrom: 'Origen', fTo: 'Destino', fDate: 'Fecha estimada', fPax: 'Pasajeros / carga', fNotes: 'Detalles adicionales (sin datos clínicos)',
+      phName: 'Nombre y apellido', phFrom: 'Ciudad / aeropuerto', phTo: 'Ciudad / aeropuerto', phPax: 'Ej. 6 pasajeros', phNotes: 'Preferencias de aeronave, equipaje, condiciones de la misión…',
+      svcPrivate: 'Vuelo privado / ejecutivo', svcMedical: 'Ambulancia aérea (derivación a central)', svcCargo: 'Logística o carga', svcHeli: 'Helicóptero / misión especial', svcGroup: 'Vuelo de grupo / aeronave grande', svcAlliance: 'Alianza / Aviation Services',
+      consent: 'Autorizo el tratamiento de los datos de contacto para gestionar esta solicitud conforme a la política de datos de Pacific Fly, que deberá publicarse antes de operar el formulario.',
+      formSubmit: 'Preparar mensaje a Comercial ↗', sent: 'Se abrió WhatsApp para enviar tu solicitud. No se ha generado una reserva.',
+      pqrsEyebrow: 'ATENCIÓN AL CLIENTE', pqrsTitle: 'Peticiones, quejas, reclamos y solicitudes.',
+      pqrsText1: 'El canal de PQRS contará con formulario seguro, consentimiento para tratamiento de datos, radicado, seguimiento y respuesta conforme a la normativa vigente.',
+      pqrsText2: 'Mientras se habilita el sistema de radicación, puedes comunicarte al correo de atención general de la compañía. Este prototipo no recibe ni almacena solicitudes.',
+      pqrsCta: 'Escribir PQRS ↗', dataEyebrow: 'PROTECCIÓN DE DATOS', dataTitle: 'Confianza también en tierra.',
+      dataText1: 'La nueva plataforma no debe solicitar historias clínicas en formularios comerciales abiertos. Los datos asistenciales se gestionan por los canales autorizados de la operación médica.',
+      dataText2: 'Política de privacidad, términos y canal PQRS con radicado se integrarán antes del lanzamiento público.',
+      footAbout: 'Soluciones aeronáuticas integrales desde Colombia. Una solución aérea para cada misión.',
+      footAddress: 'Hangar 39 · Aeropuerto Internacional Alfonso Bonilla Aragón · Palmira, Colombia.',
+      footExplore: 'Explorar', footHangar: 'Hangar 39', footAttention: 'Atención', footEcosystem: 'Ecosistema', footIg: 'Instagram actual', footLi: 'LinkedIn actual', footChannels: 'Canales digitales', footQuote: 'Solicitar cotización',
+      footLegal: '© 2026 PACIFIC FLY. Prototipo de revisión interna · Identidad basada en Manual Maestro v1.1.',
+      footDomain: 'Dominio objetivo: pacificfly.one · Pendiente de verificación y registro.'
+    },
+    en: {
+      pageTitle: 'PACIFIC FLY | Aviation Beyond Boundaries',
+      skip: 'Skip to content', topCenter: 'Air medical desk', topAvailability: 'Coordination subject to availability', topCall: 'Call the desk',
+      navServices: 'Services', navAircraft: 'Aircraft', navAbout: 'About', navEcosystem: 'Ecosystem', navContact: 'Contact', navQuote: 'Request a quote ↗',
+      heroEyebrow: 'PACIFIC FLY · COLOMBIA', heroTitle: 'Aviation connecting lives, business and territories.',
+      heroText: 'One aviation solution for every mission. We coordinate medical, executive, logistics and specialist aviation from our base in Cali / Palmira and through authorized partner operators as needed.',
+      heroQuote: 'Request a quote ↗', heroMedical: 'Air ambulance · WhatsApp',
+      factBase: 'Hangar 39 · Cali / Palmira', factWings: 'Fixed-wing and rotary-wing', factCare: 'Medical, executive and logistics support',
+      strip: 'AIR MEDICAL • EXECUTIVE AVIATION • AIR LOGISTICS',
+      servicesEyebrow: 'INTEGRATED SOLUTIONS', servicesTitle: 'One aviation solution for every mission.',
+      servicesText: 'From a patient transfer to a corporate flight, an industrial mission or critical cargo. The solution is defined by the objective and operational feasibility.',
+      servicesNotice: 'All services are subject to route, permit, aircraft and licensed operator assessment. Valuable cargo, dangerous goods and other regulated services are only offered after their specific authorizations have been verified.',
+      aboutEyebrow: 'WHO WE ARE', aboutTitle: 'Precision in the air. Close in every mission.',
+      aboutText1: 'PACIFIC FLY is a Colombian company providing integrated aviation solutions, based at Hangar 39 of Alfonso Bonilla Aragón International Airport in Palmira, Valle del Cauca.',
+      aboutText2: 'We coordinate owned aircraft and partner operators with a focus on safety, human attention, discretion and operational efficiency.',
+      aboutCta: 'Meet Pacific Fly ↗', workEyebrow: 'HOW WE WORK', workTitle: 'The flight adapts to your mission. Not the other way around.',
+      work1: 'We understand the need and the route', work2: 'We assess the aircraft and crew', work3: 'We coordinate the operator and requirements', work4: 'We support every stage of the service',
+      workNote: 'Direct operation or through partners according to verified capacity.',
+      fleetEyebrow: 'AVIATION CAPABILITY', fleetTitle: 'From light aircraft to large-capacity solutions.',
+      fleetText: 'Explore fixed-wing and rotary-wing categories by size and mission type. The catalog brings together the reported base fleet and technical references used to structure proposals with third parties.',
+      tabAll: 'All categories', tabOwned: 'Base fleet', tabNetwork: 'Extended network', tabEval: 'Under evaluation',
+      searchPh: 'Search model, mission or family…', wingAll: 'Fixed and rotary wing', wingFixed: 'Fixed wing', wingRotary: 'Rotary wing',
+      sizeAll: 'All sizes', sizeLight: 'Light', sizeMedium: 'Medium', sizeLarge: 'Large',
+      familyAll: 'All families', familyPiston: 'Twin piston', familyTurboprop: 'Turboprops', familyJet: 'Jets', familyHeli: 'Helicopters', familyGroup: 'Group aircraft',
+      visible: 'references shown · availability subject to verification', noMatches: 'No matches for these filters.',
+      fixed: 'Fixed wing', rotary: 'Rotary wing', ownedTag: '● Reported base fleet · pending reconciliation',
+      consult: 'Discuss a solution ↗', noticeImportant: 'Important:',
+      fleetNotice: '“Network reference” means a category or model that may be explored commercially with an external operator; it is NOT contracted aircraft, accessible in real time or guaranteed available. Only reported base fleet models are identified as owned, subject to document reconciliation. Evaluated jets are not presented as acquired. Every quote depends on confirming operator, registration, authorization and availability.',
+      processEyebrow: 'COMMERCIAL PROCESS', processTitle: 'A simple process for a complex mission.',
+      step1t: 'Tell us about the mission', step1p: 'Origin, destination, date, passengers or general cargo requirements.',
+      step2t: 'Aviation assessment', step2p: 'We analyze range, size, runways, configuration and permits.',
+      step3t: 'Tailored proposal', step3p: 'We validate aircraft, operating mode and commercial terms.',
+      step4t: 'Flight coordination', step4p: 'Once approved, the parties and stages of the operation are coordinated.',
+      baseEyebrow: 'OUR BASE', baseTitle: 'Hangar 39. A starting point for connecting territories.',
+      baseText1: 'Our operating base is at Alfonso Bonilla Aragón International Airport, in the municipality of Palmira, serving Cali, Colombia.',
+      baseText2: 'The 2027–2040 strategy considers additional airport capabilities such as a premium FBO and maintenance, subject to investment, agreements and authorizations.',
+      baseCta: 'Talk to operations ↗', futureSmall: 'VISION 2027–2040 · FUTURE PROJECT', futureTitle: 'An evolving aviation ecosystem.',
+      futureText: 'FBO services, airport infrastructure and aircraft maintenance are future development lines; they are not presented as certified facilities or organizations.',
+      ecoEyebrow: 'DIGITAL ECOSYSTEM', ecoTitle: 'One brand. A connected ecosystem.',
+      ecoText: 'The website is the hub for commercial requests, with routes to WhatsApp, professional networks and support channels. Planned identifiers will be activated once ownership is confirmed.',
+      igText: 'Corporate image, aircraft, crews and executive aviation.', igTag: '@pacificflycol · legacy account',
+      liText: 'Companies, health providers, insurers, industry, governments and partners.', liTag: 'Pacific Fly · existing page',
+      waMedical: 'WhatsApp Medical', waMedicalText: 'Guidance and coordination for air medical requests.',
+      waCommercial: 'WhatsApp Commercial', waCommercialText: 'Charter, companies, helicopters, logistics and partnerships.',
+      pendingText: 'Channels planned in the relaunch strategy. Public links pending verification.', pendingTag: 'Target handle @pacificfly',
+      crmText: 'Hangar 39 listing, analytics, campaigns and lead tracking through technical integration.', crmTag: 'Implementation pending',
+      contactEyebrow: 'DIRECT SUPPORT', contactTitle: 'The right channel for every need.',
+      medicalCenter: 'AIR MEDICAL DESK', medicalTitle: 'A mission where life matters.',
+      medicalText: 'Medical requests, hospitals, health providers and families. In a life-threatening emergency, call 123 or go to the nearest emergency service.',
+      commercialCenter: 'COMMERCIAL DESK', commercialTitle: 'A solution that follows your schedule.',
+      commercialText: 'Private flights, corporate flights, logistics, helicopters, partnerships and special missions.', call: 'Call',
+      quoteEyebrow: 'COMMERCIAL REQUEST', quoteTitle: 'Tell us what you need to fly.',
+      quoteText: 'This form prepares a message for the commercial team via WhatsApp. It does not confirm bookings, prices or availability.',
+      quoteList1: 'Private and corporate flights', quoteList2: 'Small, medium and large aircraft', quoteList3: 'Helicopters and special destinations',
+      quoteList4: 'Logistics and group transport', quoteList5: 'Colombia and international coordination',
+      quoteNotice: 'For patients and medical emergencies, do not use this form: contact the air medical desk.',
+      formTitle: 'Request a proposal', formSubtitle: 'We connect you with the right team.',
+      fName: 'Name', fPhone: 'Phone', fService: 'Requested service', fFrom: 'Origin', fTo: 'Destination', fDate: 'Estimated date', fPax: 'Passengers / cargo', fNotes: 'Additional details (no clinical data)',
+      phName: 'Full name', phFrom: 'City / airport', phTo: 'City / airport', phPax: 'E.g. 6 passengers', phNotes: 'Aircraft preferences, luggage, mission conditions…',
+      svcPrivate: 'Private / executive flight', svcMedical: 'Air ambulance (referral to medical desk)', svcCargo: 'Logistics or cargo', svcHeli: 'Helicopter / special mission', svcGroup: 'Group flight / large aircraft', svcAlliance: 'Partnership / Aviation Services',
+      consent: 'I authorize the processing of my contact details to manage this request under Pacific Fly’s data policy, which must be published before the form goes live.',
+      formSubmit: 'Prepare message to Commercial ↗', sent: 'WhatsApp opened to send your request. No booking has been created.',
+      pqrsEyebrow: 'CUSTOMER CARE', pqrsTitle: 'Petitions, complaints, claims and requests.',
+      pqrsText1: 'The PQRS channel will include a secure form, data processing consent, tracking number, follow-up and response in line with current regulations.',
+      pqrsText2: 'Until the tracking system is enabled, you can write to the company’s general email address. This prototype does not receive or store requests.',
+      pqrsCta: 'Write a PQRS ↗', dataEyebrow: 'DATA PROTECTION', dataTitle: 'Trust on the ground as well.',
+      dataText1: 'The new platform must not request clinical histories in open commercial forms. Healthcare data is handled through authorized medical operation channels.',
+      dataText2: 'Privacy policy, terms and a tracked PQRS channel will be integrated before public launch.',
+      footAbout: 'Integrated aviation solutions from Colombia. One aviation solution for every mission.',
+      footAddress: 'Hangar 39 · Alfonso Bonilla Aragón International Airport · Palmira, Colombia.',
+      footExplore: 'Explore', footHangar: 'Hangar 39', footAttention: 'Support', footEcosystem: 'Ecosystem', footIg: 'Current Instagram', footLi: 'Current LinkedIn', footChannels: 'Digital channels', footQuote: 'Request a quote',
+      footLegal: '© 2026 PACIFIC FLY. Internal review prototype · Identity based on Brand Master Manual v1.1.',
+      footDomain: 'Target domain: pacificfly.one · Pending verification and registration.'
+    }
+  };
+
+  const FLEET = [
+    ['Piper PA-34 Seneca IV','Pistón bimotor','Ligero','Fija','Base propia','Traslados regionales · conectividad','Twin piston regional transfer · connectivity'],
+    ['Beechcraft King Air C90','Turbohélice','Ligero','Fija','Base propia','Traslados médicos · vuelos regionales','Medical transfers · regional flights'],
+    ['Bell 206L3 LongRanger','Helicóptero','Ligero','Rotatoria','Base propia','Acceso a zonas de difícil acceso','Access to remote areas'],
+    ['Cessna 208B Grand Caravan','Turbohélice','Mediano','Fija','Referencia de red','Conectividad regional · logística','Regional connectivity · logistics'],
+    ['Beechcraft King Air 200 / 250','Turbohélice','Mediano','Fija','Referencia de red','Misiones corporativas y aeromédicas','Corporate and air medical missions'],
+    ['Beechcraft King Air 350 / 360','Turbohélice','Mediano','Fija','Referencia de red','Cabina de mayor capacidad','Larger cabin capacity'],
+    ['Pilatus PC-12','Turbohélice','Ligero','Fija','Referencia de red','Acceso regional y ejecutivos','Regional access and executive travel'],
+    ['Daher TBM 940 / 960','Turbohélice','Ligero','Fija','Referencia de red','Viajes ejecutivos de alta eficiencia','High-efficiency executive travel'],
+    ['Beechcraft 1900D','Turbohélice','Grande','Fija','Referencia de red','Grupos y personal de proyecto','Groups and project personnel'],
+    ['Embraer EMB 120 Brasília','Turbohélice','Grande','Fija','Referencia de red','Transporte regional de grupos','Regional group transport'],
+    ['Cessna Citation CJ2 / CJ3 / CJ4','Jet ligero','Ligero','Fija','Referencia de red','Vuelos privados de corta y media distancia','Short and medium-haul private flights'],
+    ['Cessna Citation V / Ultra / Encore','Jet ligero','Ligero','Fija','En evaluación / referencia','Ejecutivo · posible configuración aeromédica','Executive · possible air medical configuration'],
+    ['Cessna Citation S/II','Jet ligero','Ligero','Fija','En evaluación / referencia','Ejecutivo · posible configuración aeromédica','Executive · possible air medical configuration'],
+    ['IAI Astra SP','Jet mediano','Mediano','Fija','En evaluación / referencia','Mayor alcance · evaluación de adquisición','Longer range · acquisition assessment'],
+    ['Learjet 45 / 60','Jet mediano','Mediano','Fija','Referencia de red','Vuelos corporativos y misiones especializadas','Corporate flights and specialized missions'],
+    ['Hawker 800XP / 900XP','Jet mediano','Mediano','Fija','Referencia de red','Vuelos corporativos de mayor distancia','Longer-range corporate flights'],
+    ['Embraer Phenom 300','Jet ligero','Ligero','Fija','Referencia de red','Aviación ejecutiva','Executive aviation'],
+    ['Embraer Praetor 500 / 600','Jet supermediano','Mediano','Fija','Referencia de red','Cabina ejecutiva de mayor alcance','Longer-range executive cabin'],
+    ['Bombardier Challenger 300 / 350','Jet supermediano','Mediano','Fija','Referencia de red','Chárter corporativo internacional','International corporate charter'],
+    ['Bombardier Challenger 604 / 650','Jet grande','Grande','Fija','Referencia de red','Grupos ejecutivos y largo alcance','Executive groups and long range'],
+    ['Gulfstream G450 / G550 / G650','Jet grande','Grande','Fija','Referencia de red','Largo alcance internacional','International long range'],
+    ['Dassault Falcon 2000 / 7X / 8X','Jet grande','Grande','Fija','Referencia de red','Viajes internacionales premium','Premium international travel'],
+    ['Embraer Legacy 600 / 650','Jet grande','Grande','Fija','Referencia de red','Delegaciones corporativas','Corporate delegations'],
+    ['Airbus ACJ / Boeing BBJ','Aeronave VIP','Grande','Fija','Referencia de red','Delegaciones de mayor capacidad','Higher-capacity delegations'],
+    ['ATR 42 / 72','Turbohélice regional','Grande','Fija','Referencia de red','Traslado de grupos y carga','Group and cargo transfer'],
+    ['Airbus A320 / Boeing 737 chárter','Aeronave de grupo','Grande','Fija','Referencia de red','Chárter de grupos mediante operadores habilitados','Group charter through licensed operators'],
+    ['Robinson R44 / R66','Helicóptero','Ligero','Rotatoria','Referencia de red','Traslados ligeros y misiones específicas','Light transfers and specific missions'],
+    ['Bell 407 / 429','Helicóptero','Mediano','Rotatoria','Referencia de red','Movilidad corporativa y misiones especiales','Corporate mobility and special missions'],
+    ['Airbus H125 / H130','Helicóptero','Ligero','Rotatoria','Referencia de red','Terrenos exigentes y acceso regional','Demanding terrain and regional access'],
+    ['Airbus H135 / H145','Helicóptero','Mediano','Rotatoria','Referencia de red','Misiones especializadas según configuración','Specialized missions depending on configuration'],
+    ['Leonardo AW109 / AW139','Helicóptero','Mediano','Rotatoria','Referencia de red','Aviación ejecutiva y operaciones especiales','Executive aviation and special operations'],
+    ['Sikorsky S-76 / S-92','Helicóptero','Grande','Rotatoria','Referencia de red','Transporte de grupos y operaciones especiales','Group transport and special operations']
+  ];
+
+  const SERVICES = [
+    ['medical','Aviación médica','Air medical','Coordinación aeromédica, evacuaciones y traslados interhospitalarios.','Air medical coordination, evacuations and interhospital transfers.','♡','Solicitar orientación médica','Request medical guidance'],
+    ['executive','Aviación ejecutiva','Executive aviation','Vuelos privados y corporativos diseñados según agenda, ruta y número de pasajeros.','Private and corporate flights tailored to schedule, route and passenger count.','✦','Cotizar vuelo privado','Quote a private flight'],
+    ['logistics','Logística aérea','Air logistics','Soluciones para carga urgente, repuestos, equipos y personal técnico.','Solutions for urgent cargo, spare parts, equipment and technical personnel.','▣','Solicitar solución logística','Request a logistics solution'],
+    ['special','Misiones especiales','Special missions','Movilidad aérea para industria, emergencias y territorios de difícil acceso.','Air mobility for industry, emergencies and hard-to-reach territories.','⌁','Consultar misión','Discuss a mission'],
+    ['aviation','Aviation Services','Aviation Services','Coordinación y atención de vuelos, operadores y propietarios de aeronaves.','Coordination and support for flights, operators and aircraft owners.','✈','Explorar servicios','Explore services']
+  ];
+
+  const $ = s => document.querySelector(s);
+  let lang = 'es';
+  let fleetStatus = 'all';
+
+  function t(key){ return I18N[lang][key] ?? I18N.es[key] ?? key; }
+
+  function applyStatic(){
+    document.documentElement.lang = lang;
+    document.title = t('pageTitle');
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    $('#lang').textContent = lang === 'en' ? 'EN / ES' : 'ES / EN';
+  }
+
+  function renderServices(){
+    $('#serviceCards').innerHTML = SERVICES.map((s,i) => `
+      <article class="service">
+        <div class="glyph" aria-hidden="true">${s[5]}</div>
+        <h3>${lang === 'en' ? s[2] : s[1]}</h3>
+        <p>${lang === 'en' ? s[4] : s[3]}</p>
+        <a href="${i===0?'https://wa.me/573125841420':'#cotizar'}">${lang === 'en' ? s[7] : s[6]} ↗</a>
+      </article>`).join('');
+  }
+
+  const familyEs = ['Pistón','Turbohélice','Jet','Helicóptero','Aeronave'];
+  const familyEn = ['piston','turboprop','jet','helicopter','group aircraft'];
+
+  function familyLabel(value){
+    const idx = familyEs.findIndex(word => value.includes(word));
+    return idx >= 0 ? familyEn[idx] : value;
+  }
+
+  function renderFleet(){
+    const q = $('#fleetSearch').value.trim().toLowerCase();
+    const w = $('#wing').value, z = $('#size').value, f = $('#family').value;
+    const arr = FLEET.filter(a =>
+      (fleetStatus === 'all' || a[4] === fleetStatus) &&
+      (w === 'all' || a[3] === w) &&
+      (z === 'all' || a[2] === z) &&
+      (f === 'all' || a[1].includes(f)) &&
+      (a.join(' ').toLowerCase().includes(q))
+    );
+    $('#fleetCount').textContent = `${arr.length} ${t('visible')}`;
+    $('#fleetGrid').innerHTML = arr.length ? arr.map(a => {
+      const family = lang === 'en' ? familyLabel(a[1]) : a[1];
+      const wing = a[3] === 'Rotatoria' ? t('rotary') : t('fixed');
+      const tag = a[4] === 'Base propia'
+        ? t('ownedTag')
+        : '○ ' + (lang === 'en' ? ({'Referencia de red':'Network reference · not confirmed','En evaluación / referencia':'Under evaluation / reference'}[a[4]]) : a[4] + ' · no confirmada');
+      return `<article class="aircard">
+        <div class="airvisual"><span class="craft" aria-hidden="true">${a[3]==='Rotatoria'?'✣':a[1].includes('Jet')?'➤':'✈'}</span><small>${family}</small></div>
+        <div class="airinfo">
+          <h3>${a[0]}</h3>
+          <div class="airmeta"><span>${z === 'all' ? (lang === 'en' ? a[2].replace('Ligero','Light').replace('Mediano','Medium').replace('Grande','Large') : a[2]) : (lang === 'en' ? ({'Ligero':'Light','Mediano':'Medium','Grande':'Large'}[z]) : z)}</span><span>${wing}</span></div>
+          <p>${lang === 'en' ? a[6] : a[5]}</p>
+          <div class="airtag ${a[4]==='Base propia'?'owned':''}">${tag}</div>
+          <a class="link" href="#cotizar">${t('consult')}</a>
+        </div>
+      </article>`;
+    }).join('') : `<p>${t('noMatches')}</p>`;
+  }
+
+  function setLang(next){
+    lang = next;
+    applyStatic();
+    renderServices();
+    renderFleet();
+  }
+
+  $('#lang').addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es'));
+
+  $('#fleetSearch').addEventListener('input', renderFleet);
+  ['#wing','#size','#family'].forEach(x => $(x).addEventListener('change', renderFleet));
+  $('#fleetTabs').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-status]');
+    if(!btn) return;
+    fleetStatus = btn.dataset.status;
+    document.querySelectorAll('#fleetTabs button').forEach(b => b.classList.toggle('active', b === btn));
+    renderFleet();
+  });
+
+  $('#menu').addEventListener('click', () => {
+    const open = $('#nav').classList.toggle('open');
+    $('#menu').setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => {
+    $('#nav').classList.remove('open');
+    $('#menu').setAttribute('aria-expanded','false');
+  }));
+
+  $('#quote').addEventListener('submit', e => {
+    e.preventDefault();
+    if(!$('#qconsent').checked) return;
+    const v = id => $('#'+id).value.trim();
+    if(v('qservice').startsWith('Ambulancia') || v('qservice').startsWith('Air ambulance')){
+      window.open('https://wa.me/573125841420?text=' + encodeURIComponent(lang === 'en'
+        ? 'Hello Pacific Fly, I need guidance to request an air medical transfer.'
+        : 'Hola Pacific Fly, necesito orientación para solicitar un traslado aeromédico.'), '_blank', 'noopener');
+      $('#quoteStatus').textContent = t('sent');
+      return;
+    }
+    const msg = lang === 'en'
+      ? `Hello Pacific Fly. I would like to request a quote.\nName: ${v('qname')}\nPhone: ${v('qphone')}\nService: ${v('qservice')}\nOrigin: ${v('qfrom')}\nDestination: ${v('qto')}\nDate: ${v('qdate')}\nPassengers/cargo: ${v('qpax')}\nDetails: ${v('qnotes')}`
+      : `Hola Pacific Fly. Solicito cotización.\nNombre: ${v('qname')}\nTeléfono: ${v('qphone')}\nServicio: ${v('qservice')}\nOrigen: ${v('qfrom')}\nDestino: ${v('qto')}\nFecha: ${v('qdate')}\nPasajeros/carga: ${v('qpax')}\nDetalles: ${v('qnotes')}`;
+    window.open('https://wa.me/573114099465?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    $('#quoteStatus').textContent = t('sent');
+  });
+
+  applyStatic();
+  renderServices();
+  renderFleet();
+</script>
+</body>
+</html>
